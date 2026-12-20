@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dynamic colour (Android 12+) replaces these with the wallpaper palette. -->
+    <style name="Theme.CBZConverter" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#9A3412</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FFDBCC</item>
+        <item name="colorOnPrimaryContainer">#380D00</item>
+        <item name="colorSecondaryContainer">#F8DED3</item>
+        <item name="colorOnSecondaryContainer">#2C160D</item>
+    </style>
+</resources>

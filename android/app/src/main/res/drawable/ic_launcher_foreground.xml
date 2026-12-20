@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- page -->
+    <path
+        android:fillColor="#C2410C"
+        android:pathData="M38,30h22l12,12v34a2,2 0,0 1,-2 2H38a2,2 0,0 1,-2 -2V32a2,2 0,0 1,2 -2z" />
+    <!-- folded corner -->
+    <path
+        android:fillColor="#FDBA8C"
+        android:pathData="M60,30l12,12H62a2,2 0,0 1,-2 -2z" />
+    <!-- comic panels -->
+    <path
+        android:fillColor="#FFF4EC"
+        android:pathData="M41,46h12v10h-12z M56,46h11v10h-11z M41,59h26v14h-26z" />
+</vector>

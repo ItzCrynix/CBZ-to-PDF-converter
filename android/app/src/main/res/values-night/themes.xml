@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CBZConverter" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#FFB596</item>
+        <item name="colorOnPrimary">#5B1A00</item>
+        <item name="colorPrimaryContainer">#7D2C0B</item>
+        <item name="colorOnPrimaryContainer">#FFDBCC</item>
+        <item name="colorSecondaryContainer">#5D4036</item>
+        <item name="colorOnSecondaryContainer">#F8DED3</item>
+    </style>
+</resources>

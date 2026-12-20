@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CBZ to PDF</string>
+
+    <string name="output_folder">Save PDFs in</string>
+    <string name="output_folder_none">No folder chosen</string>
+    <string name="change">Change</string>
+    <string name="convert_files">Files</string>
+    <string name="convert_folder">Folder</string>
+    <string name="cancel">Cancel</string>
+    <string name="open">Open</string>
+    <string name="results">Results</string>
+    <string name="empty_hint">Pick one or more .cbz / .zip files, or a folder that holds them. You can also open or share a .cbz with this app from your file manager.</string>
+
+    <string name="progress_file">Converting %1$d of %2$d</string>
+    <string name="progress_pages">Page %1$d of %2$d</string>
+    <string name="progress_preparing">Reading the archive…</string>
+    <string name="summary">Converted %1$d of %2$d</string>
+
+    <string name="status_waiting">Waiting</string>
+    <string name="status_converting">Converting…</string>
+    <string name="status_cancelled">Cancelled</string>
+    <plurals name="status_done">
+        <item quantity="one">%1$d page · %2$s</item>
+        <item quantity="other">%1$d pages · %2$s</item>
+    </plurals>
+
+    <string name="error_cannot_read">Could not read the file</string>
+    <string name="error_not_an_archive">Not a .cbz / .zip archive</string>
+    <string name="error_no_images">No pages found in the archive</string>
+    <string name="error_bad_image">A page could not be decoded</string>
+    <string name="error_cannot_write">Could not write to the output folder</string>
+    <string name="error_out_of_memory">Not enough memory for this file</string>
+    <string name="error_unknown">Conversion failed</string>
+
+    <string name="choose_output_first">Choose the folder where the PDFs will be saved</string>
+    <string name="error_output_folder">This folder cannot be used. Choose another one.</string>
+    <string name="no_archives_in_folder">No .cbz or .zip files in that folder</string>
+    <string name="no_pdf_viewer">No app to open PDFs is installed</string>
+    <string name="busy">Wait for the current conversion to finish</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CBZ para PDF</string>
+
+    <string name="output_folder">Salvar PDFs em</string>
+    <string name="output_folder_none">Nenhuma pasta escolhida</string>
+    <string name="change">Alterar</string>
+    <string name="convert_files">Arquivos</string>
+    <string name="convert_folder">Pasta</string>
+    <string name="cancel">Cancelar</string>
+    <string name="open">Abrir</string>
+    <string name="results">Resultados</string>
+    <string name="empty_hint">Escolha um ou mais arquivos .cbz / .zip, ou uma pasta que os contenha. Você também pode abrir ou compartilhar um .cbz com este app pelo seu gerenciador de arquivos.</string>
+
+    <string name="progress_file">Convertendo %1$d de %2$d</string>
+    <string name="progress_pages">Página %1$d de %2$d</string>
+    <string name="progress_preparing">Lendo o arquivo…</string>
+    <string name="summary">Convertidos: %1$d de %2$d</string>
+
+    <string name="status_waiting">Aguardando</string>
+    <string name="status_converting">Convertendo…</string>
+    <string name="status_cancelled">Cancelado</string>
+    <plurals name="status_done">
+        <item quantity="one">%1$d página · %2$s</item>
+        <item quantity="many">%1$d páginas · %2$s</item>
+        <item quantity="other">%1$d páginas · %2$s</item>
+    </plurals>
+
+    <string name="error_cannot_read">Não foi possível ler o arquivo</string>
+    <string name="error_not_an_archive">Não é um arquivo .cbz / .zip</string>
+    <string name="error_no_images">Nenhuma página encontrada no arquivo</string>
+    <string name="error_bad_image">Não foi possível ler uma das páginas</string>
+    <string name="error_cannot_write">Não foi possível gravar na pasta de destino</string>
+    <string name="error_out_of_memory">Memória insuficiente para este arquivo</string>
+    <string name="error_unknown">Falha na conversão</string>
+
+    <string name="choose_output_first">Escolha a pasta onde os PDFs serão salvos</string>
+    <string name="error_output_folder">Esta pasta não pode ser usada. Escolha outra.</string>
+    <string name="no_archives_in_folder">Nenhum arquivo .cbz ou .zip nessa pasta</string>
+    <string name="no_pdf_viewer">Nenhum app para abrir PDFs está instalado</string>
+    <string name="busy">Aguarde a conversão atual terminar</string>
+</resources>
