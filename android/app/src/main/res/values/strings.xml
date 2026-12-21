@@ -38,4 +38,12 @@
     <string name="no_archives_in_folder">No .cbz or .zip files in that folder</string>
     <string name="no_pdf_viewer">No app to open PDFs is installed</string>
     <string name="busy">Wait for the current conversion to finish</string>
+    <string name="about">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Converts comic and manga archives (.cbz / .zip) into PDF files, keeping the ComicInfo.xml metadata.</string>
+    <string name="about_author">Created by %1$s</string>
+    <string name="about_license">Licensed under the Apache License 2.0.</string>
+    <string name="about_libraries">Uses PDFBox-Android (Apache License 2.0).</string>
+    <string name="app_author" translatable="false">ItzCrynix</string>
+    <string name="project_url" translatable="false">https://github.com/ItzCrynix/CBZ-to-PDF-converter</string>
 </resources>

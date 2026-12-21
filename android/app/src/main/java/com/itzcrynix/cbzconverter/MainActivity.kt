@@ -19,8 +19,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.itzcrynix.cbzconverter.databinding.ActivityMainBinding
+import com.itzcrynix.cbzconverter.databinding.DialogAboutBinding
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -66,6 +68,14 @@ class MainActivity : AppCompatActivity() {
             )
             view.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
             WindowInsetsCompat.CONSUMED
+        }
+
+        binding.toolbar.inflateMenu(R.menu.main)
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_about) {
+                showAbout()
+                true
+            } else false
         }
 
         binding.results.layoutManager = LinearLayoutManager(this)
@@ -163,6 +173,16 @@ class MainActivity : AppCompatActivity() {
         } catch (e: ActivityNotFoundException) {
             snackbar(R.string.no_pdf_viewer)
         }
+    }
+
+    private fun showAbout() {
+        val about = DialogAboutBinding.inflate(layoutInflater)
+        about.aboutVersion.text = getString(R.string.about_version, BuildConfig.VERSION_NAME)
+        about.aboutAuthor.text = getString(R.string.about_author, getString(R.string.app_author))
+        MaterialAlertDialogBuilder(this)
+            .setView(about.root)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     private fun snackbar(text: Int) = Snackbar.make(binding.root, text, Snackbar.LENGTH_LONG).show()

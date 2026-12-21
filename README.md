@@ -30,7 +30,9 @@ Or just use `make all` to do both of those commands. Just **be careful** to not 
 
 ## Android app
 
-The `android/` folder holds an Android version of the converter (Kotlin, Android 7.0+). It follows the same rules as the Python script:
+The `android/` folder holds an Android version of the converter (Kotlin, Android 7.0+), made by ItzCrynix. **Download the APK from the [Releases](https://github.com/ItzCrynix/CBZ-to-PDF-converter/releases) page.**
+
+It follows the same rules as the Python script:
 
 - pages are the `.jpg`, `.jpeg`, `.png` and `.webp` files of the archive, in name order (`page2` comes before `page10`);
 - the `ComicInfo.xml` metadata goes into the PDF with the same conversion table (`Series` → Title, `Title` → Subject, `Writer`/`Penciller` → Author, `Genre` → Keywords, the other tags as custom fields);
@@ -49,6 +51,17 @@ You need JDK 17 or newer and the Android SDK (or Android Studio, which brings bo
     ./gradlew connectedDebugAndroidTest   # conversion tests, on a connected device or emulator
 ```
 
-The release APK is signed with the debug key so it can be installed right away. Use your own signing key before publishing it anywhere.
+The APK is named `cbz-to-pdf-v<version>-release.apk`; the version is set at the top of `android/app/build.gradle.kts`.
+
+To sign it with the release key, so that it installs as an update of the published versions, set these in `~/.gradle/gradle.properties` (or as environment variables) before building:
+
+```properties
+CBZ_KEYSTORE_FILE=/path/to/cbz-to-pdf-release.jks
+CBZ_KEYSTORE_PASSWORD=...
+CBZ_KEY_ALIAS=cbz-to-pdf
+CBZ_KEY_PASSWORD=...
+```
+
+Without them the APK is signed with the debug key: fine for testing, but Android will not install it over a published release. Never commit the keystore.
 
 Each push that changes `android/` also builds the APK with GitHub Actions: download it from the run's **Artifacts**.

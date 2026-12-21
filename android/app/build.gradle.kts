@@ -3,6 +3,21 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+val appVersionName = "1.0.0"
+val appVersionCode = 1
+
+// Release signing key. Set these in ~/.gradle/gradle.properties or as environment
+// variables (CBZ_KEYSTORE_FILE, ...). Without them the release APK is signed with
+// the debug key, which is fine for testing but cannot update a published release.
+fun signingValue(name: String): String? =
+    (findProperty(name) as String?) ?: System.getenv(name)
+
+val releaseKeystore = signingValue("CBZ_KEYSTORE_FILE")?.let(::file)?.takeIf { it.isFile }
+
+base {
+    archivesName.set("cbz-to-pdf-v$appVersionName")
+}
+
 android {
     namespace = "com.itzcrynix.cbzconverter"
     compileSdk = 35
@@ -11,19 +26,28 @@ android {
         applicationId = "com.itzcrynix.cbzconverter"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = signingValue("CBZ_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("CBZ_KEY_ALIAS")
+                keyPassword = signingValue("CBZ_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             // PDFBox loads classes by reflection, so code shrinking stays off.
             isMinifyEnabled = false
-            // Signed with the debug key so the release APK can be installed directly.
-            // Replace with your own signing config before publishing to a store.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 
@@ -38,6 +62,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
