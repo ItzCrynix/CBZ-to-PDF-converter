@@ -30,6 +30,8 @@ Or just use `make all` to do both of those commands. Just **be careful** to not 
 
 ## Android app
 
+<img src="android/icon.png" alt="CBZ to PDF icon" width="96">
+
 The `android/` folder holds an Android version of the converter (Kotlin, Android 7.0+), made by ItzCrynix. **Download the APK from the [Releases](https://github.com/ItzCrynix/CBZ-to-PDF-converter/releases) page.**
 
 It follows the same rules as the Python script:
